@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header>
+    <h1>Marketing Dashboard</h1>
+    <button id="refresh-btn" onclick="fetchData()">&#x21bb; Refresh Data</button>
+  </header>
+
+  <main>
+    <!-- GA4 -->
+    <section class="card" id="ga4-card">
+      <h2>Google Analytics 4 <span class="badge">Last 30 days</span></h2>
+      <div id="ga4-content" class="loading">Loading&hellip;</div>
+    </section>
+
+    <!-- Meta Ads -->
+    <section class="card" id="meta-card">
+      <h2>Facebook / Meta Ads <span class="badge">Last 30 days</span></h2>
+      <div id="meta-content" class="loading">Loading&hellip;</div>
+    </section>
+
+    <!-- Instantly -->
+    <section class="card" id="instantly-card">
+      <h2>Instantly <span class="badge">Last 30 days</span></h2>
+      <div id="instantly-content" class="loading">Loading&hellip;</div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="last-updated"></p>
+  </footer>
+
+  <script>
+    function renderMetric(label, value) {
+      return `<div class="metric"><span class="metric-value">${value}</span><span class="metric-label">${label}</span></div>`;
+    }
+
+    function renderError(msg) {
+      return `<div class="error">${msg}</div>`;
+    }
+
+    function renderGA4(data) {
+      const el = document.getElementById("ga4-content");
+      if (data.error) { el.innerHTML = renderError(data.error); return; }
+
+      let html = '<div class="metrics-grid">';
+      html += renderMetric("Sessions", data.sessions);
+      html += renderMetric("Users", data.users);
+      html += renderMetric("Bounce Rate", data.bounce_rate);
+      html += "</div>";
+
+      if (data.top_pages && data.top_pages.length) {
+        html += '<h3>Top 5 Pages</h3><table><thead><tr><th>Page</th><th>Views</th></tr></thead><tbody>';
+        data.top_pages.forEach(p => {
+          html += `<tr><td>${p.page}</td><td>${p.views.toLocaleString()}</td></tr>`;
+        });
+        html += "</tbody></table>";
+      }
+      el.innerHTML = html;
+    }
+
+    function renderMeta(data) {
+      const el = document.getElementById("meta-content");
+      if (data.error) { el.innerHTML = renderError(data.error); return; }
+      el.innerHTML = '<div class="metrics-grid">'
+        + renderMetric("Spend", data.spend)
+        + renderMetric("Impressions", data.impressions)
+        + renderMetric("Clicks", data.clicks)
+        + renderMetric("CTR", data.ctr)
+        + renderMetric("ROAS", data.roas)
+        + "</div>";
+    }
+
+    function renderInstantly(data) {
+      const el = document.getElementById("instantly-content");
+      if (data.error) { el.innerHTML = renderError(data.error); return; }
+      el.innerHTML = '<div class="metrics-grid">'
+        + renderMetric("Emails Sent", data.emails_sent)
+        + renderMetric("Open Rate", data.open_rate)
+        + renderMetric("Reply Rate", data.reply_rate)
+        + renderMetric("Positive Replies", data.positive_replies)
+        + "</div>";
+    }
+
+    async function fetchData() {
+      const btn = document.getElementById("refresh-btn");
+      btn.disabled = true;
+      btn.textContent = "Refreshing…";
+
+      document.querySelectorAll(".card > div").forEach(d => {
+        d.className = "loading";
+        d.textContent = "Loading…";
+      });
+
+      try {
+        const resp = await fetch("/api/data");
+        const json = await resp.json();
+        renderGA4(json.ga4);
+        renderMeta(json.meta);
+        renderInstantly(json.instantly);
+        document.getElementById("last-updated").textContent =
+          "Last updated: " + new Date().toLocaleString();
+      } catch (err) {
+        document.querySelectorAll(".card > div").forEach(d => {
+          d.className = "";
+          d.innerHTML = renderError("Network error — is the server running?");
+        });
+      }
+
+      btn.disabled = false;
+      btn.textContent = "↻ Refresh Data";
+    }
+
+    // Fetch on page load
+    fetchData();
+  </script>
+</body>
+</html>
