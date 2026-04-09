@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Dashboard — Preview</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0f1117;
+      --surface:  #1a1d27;
+      --border:   #2a2d3a;
+      --text:     #e4e6f0;
+      --muted:    #8b8fa3;
+      --accent:   #6366f1;
+      --accent-2: #818cf8;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    #refresh-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    #refresh-btn:hover { background: var(--accent-2); }
+    #refresh-btn:active { transform: scale(0.97); }
+
+    .preview-banner {
+      background: rgba(99, 102, 241, 0.12);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.25);
+      color: var(--accent-2);
+      text-align: center;
+      padding: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    main {
+      display: grid;
+      gap: 1.5rem;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      main { grid-template-columns: 1fr 1fr; }
+      main > .card:first-child { grid-column: 1 / -1; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 500;
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--accent-2);
+      padding: 0.2rem 0.55rem;
+      border-radius: 20px;
+    }
+
+    .metrics-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .metric {
+      flex: 1 1 120px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .metric-value {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .metric-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 1.25rem 0 0.5rem;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    thead th {
+      text-align: left;
+      color: var(--muted);
+      font-weight: 500;
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody td {
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+
+    footer {
+      text-align: center;
+      padding: 1rem 2rem 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-banner">PREVIEW — showing sample data, not live API data</div>
+
+  <header>
+    <h1>Marketing Dashboard</h1>
+    <button id="refresh-btn">&#x21bb; Refresh Data</button>
+  </header>
+
+  <main>
+    <!-- GA4 -->
+    <section class="card">
+      <h2>Google Analytics 4 <span class="badge">Last 30 days</span></h2>
+      <div class="metrics-grid">
+        <div class="metric"><span class="metric-value">24,817</span><span class="metric-label">Sessions</span></div>
+        <div class="metric"><span class="metric-value">18,342</span><span class="metric-label">Users</span></div>
+        <div class="metric"><span class="metric-value">42.6%</span><span class="metric-label">Bounce Rate</span></div>
+      </div>
+      <h3>Top 5 Pages</h3>
+      <table>
+        <thead><tr><th>Page</th><th>Views</th></tr></thead>
+        <tbody>
+          <tr><td>/</td><td>8,241</td></tr>
+          <tr><td>/pricing</td><td>4,102</td></tr>
+          <tr><td>/blog/seo-tips</td><td>3,517</td></tr>
+          <tr><td>/features</td><td>2,890</td></tr>
+          <tr><td>/contact</td><td>1,763</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Meta Ads -->
+    <section class="card">
+      <h2>Facebook / Meta Ads <span class="badge">Last 30 days</span></h2>
+      <div class="metrics-grid">
+        <div class="metric"><span class="metric-value">$3,241.50</span><span class="metric-label">Spend</span></div>
+        <div class="metric"><span class="metric-value">187,420</span><span class="metric-label">Impressions</span></div>
+        <div class="metric"><span class="metric-value">5,812</span><span class="metric-label">Clicks</span></div>
+        <div class="metric"><span class="metric-value">3.10%</span><span class="metric-label">CTR</span></div>
+        <div class="metric"><span class="metric-value">4.20x</span><span class="metric-label">ROAS</span></div>
+      </div>
+    </section>
+
+    <!-- Instantly -->
+    <section class="card">
+      <h2>Instantly <span class="badge">Last 30 days</span></h2>
+      <div class="metrics-grid">
+        <div class="metric"><span class="metric-value">12,450</span><span class="metric-label">Emails Sent</span></div>
+        <div class="metric"><span class="metric-value">68.3%</span><span class="metric-label">Open Rate</span></div>
+        <div class="metric"><span class="metric-value">4.7%</span><span class="metric-label">Reply Rate</span></div>
+        <div class="metric"><span class="metric-value">312</span><span class="metric-label">Positive Replies</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Last updated: April 8, 2026 — 10:30 AM (sample)</p>
+  </footer>
+</body>
+</html>
